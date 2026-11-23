@@ -37,7 +37,7 @@ export default function ProductPage() {
   return (
     <div className='container-layout w-[100%]' >
       <div className=' px-section w-full'>
-      <div className='flex items-center justify-between sticky h-16 z-50 top-18 bg-white/80 dark:bg-black/80 backdrop-blur-md w-full'>
+      <div className='flex items-center justify-between sticky h-16 z-20 top-18 bg-white/80 dark:bg-black/80 backdrop-blur-md w-full'>
         <Minibar category={category} setCategory={setCategory} />
         <SearchModal search={search} setSearch={setSearch} />
       </div>

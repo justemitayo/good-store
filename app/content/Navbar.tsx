@@ -8,6 +8,7 @@ import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react'
 import { useAuthStore } from '../store/auth.store';
 
+
 //set onclick on everything should have setopen(false) 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -19,7 +20,9 @@ export default function Navbar() {
     () => () => {},
     () => true,
     () => false
-  )
+  );
+
+  
   return (
     <div className='conatiner-layout px-section flex justify-between items-center px-4 sm:px-12 lg:px-16 min-h-18 top-0 sticky z-50 border-b-4 border-purple-500 w-full bg-white/80 dark:bg-black/80 backdrop-blur-md'>
       <Link className='text-3xl text-purple-500 font-bold' href='/' >Goodstore</Link>
@@ -64,7 +67,7 @@ export default function Navbar() {
       </button>
       </div>
       {open && (
-        <div className='absolute top-full right-0 w-[70%] bg-purple-500 rounded-sm py-4' >
+        <div className='absolute top-full right-0 w-[70%] z-[-999] bg-purple-500 rounded-sm py-4 md:hidden' >
           <ul className='md:hidden'>
             <li className='flex flex-col items-center gap-[1rem] '>
               <DropdownMenu>
