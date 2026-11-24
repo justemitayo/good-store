@@ -2,9 +2,24 @@
 import { CartCard } from '../content/cartCard'
 import { CircleChevronLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useMemo } from 'react'
+import { useCartStore } from '../store/cart.store'
+import { Button } from '@/components/ui/button'
 
 export default function CartPage () {
-  const router = useRouter()
+  const router = useRouter();
+
+  const {cart} = useCartStore();
+
+  const subTotalCartPrice = useMemo(() => {
+    return cart.reduce((total, item) => {
+      return total + (item.price * item.cartQuantity)
+    }, 0)
+  }, [cart])
+
+  const initialVAT = Math.round((subTotalCartPrice * 0.007 ));
+
+  const TotalCartPrice = Math.round((subTotalCartPrice + initialVAT ) );
   return (
     <div className='container-layout flex items-center justify-center w-full overflow-hidden '>
       <div className='px-section flex flex-col h-[87vh] w-full'>
@@ -14,13 +29,20 @@ export default function CartPage () {
             <h1 className='text-2xl tracking-[1.05]'>YOUR SELECTIONS</h1>
           </div>  
       </div>
-        <div className='flex-[75] min-h-0 flex justify-center p-4 overflow-y-auto'>
+        <div className='flex-[70] min-h-0 flex justify-center p-4 overflow-y-auto'>
           <div className='w-full max-w-[816px] flex flex-row flex-wrap content-start items-start justify-start gap-4'>
             <CartCard />
           </div>
         </div>
-        <div className='flex-[15] bg-green-900'>
-          <p>heyy</p>
+        <div className='flex-[20] pl-18 pt-4 flex flex-col justify-between border-t border-t-purple-500'>
+          <div className='flex flex-col gap-1'>
+          <p className='text-xl tracking-[1.05]'>subTotal: ${subTotalCartPrice}</p>
+          <p className='text-lg tracking-[1.05]'>VAT: ${initialVAT.toFixed(2)}</p>
+          <p className='text-2xl tracking-[1.05]'>Total: ${TotalCartPrice.toFixed(2)}</p>
+          </div>
+          <div className= 'flex items-center justify-center'>
+            <Button size='lg' className='text-purple-500 cursor-pointer w-[30%]'>Checkout</Button>
+          </div>
         </div>
       </div>
     </div>
