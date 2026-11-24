@@ -1,9 +1,12 @@
-
+export interface serverResponse<T> {
+  message: string,
+  success: boolean,
+  data?: T;
+}
 export interface CartItem {
   _id: string;
   cartId: string;
   name: string;
-  category: string;
   price: number;
   cartQuantity: number;
   image: {
@@ -15,6 +18,18 @@ export interface CartItem {
     value: string
   }[]
 }
+
+export interface cartRequest {
+  cart: CartItem[]
+};
+
+export type cartResponse = serverResponse<{
+    orderId: string;
+    subTotal: number;
+    VAT: number;
+    total: number;
+    orderStatus: string;
+}>
 
 export interface AddCartItem {
   _id: string;

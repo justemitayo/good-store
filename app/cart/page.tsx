@@ -2,14 +2,19 @@
 import { CartCard } from '../content/cartCard'
 import { CircleChevronLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useCartStore } from '../store/cart.store'
 import { Button } from '@/components/ui/button'
+import { useCreateOrder } from '../hook/order/mutate'
+import { alerProp, Alert } from '@/components/ui/alert'
 
 export default function CartPage () {
   const router = useRouter();
 
-  const {cart} = useCartStore();
+  const {cart, clearCart} = useCartStore();
+    const [alert, setAlert] = useState<alerProp | null>(null);
+
+  const createOrder = useCreateOrder()
 
   const subTotalCartPrice = useMemo(() => {
     return cart.reduce((total, item) => {
@@ -20,6 +25,28 @@ export default function CartPage () {
   const initialVAT = Math.round((subTotalCartPrice * 0.007 ));
 
   const TotalCartPrice = Math.round((subTotalCartPrice + initialVAT ) );
+
+  const handleCheckout = async(e?: React.FormEvent) => {
+    e?.preventDefault();
+    if(cart.length === 0 || createOrder.isPending) return;
+    createOrder.mutate(
+      {
+        cart
+      },
+      {
+        onSuccess: () => {
+          clearCart()
+        },
+        onError: (err) => {
+          const message = err instanceof Error ? err.message : 'Something went wrong while placing your order.';
+          setAlert({
+            title: 'Checkout failed',
+            description: message
+          })
+        }
+      }
+    )
+  }
   return (
     <div className='container-layout flex items-center justify-center w-full overflow-hidden '>
       <div className='px-section flex flex-col h-[87vh] w-full'>
@@ -41,10 +68,18 @@ export default function CartPage () {
           <p className='text-2xl tracking-[1.05]'>Total: ${TotalCartPrice.toFixed(2)}</p>
           </div>
           <div className= 'flex items-center justify-center'>
-            <Button size='lg' className='text-purple-500 cursor-pointer w-[30%]'>Checkout</Button>
+            <Button size='lg' className='text-purple-500 cursor-pointer w-[30%]' onClick={handleCheckout}>Checkout</Button>
           </div>
         </div>
       </div>
+
+            {alert && (
+              <Alert
+                title={alert.title}
+                description={alert.description}
+                onClose={() => setAlert(null)}
+              />
+            )}
     </div>
   )
 }
