@@ -7,9 +7,12 @@ import { useCartStore } from '../store/cart.store'
 import { Button } from '@/components/ui/button'
 import { useCreateOrder } from '../hook/order/mutate'
 import { alerProp, Alert } from '@/components/ui/alert'
+import { useAuthStore } from '../store/auth.store'
 
 export default function CartPage () {
   const router = useRouter();
+
+  const {auth} =  useAuthStore()
 
   const {cart, clearCart} = useCartStore();
     const [alert, setAlert] = useState<alerProp | null>(null);
@@ -47,6 +50,17 @@ export default function CartPage () {
       }
     )
   }
+
+  const handleClick = () => {
+    if(auth) {
+      handleCheckout()
+    } else{
+      setAlert({
+        title: 'Checkout failed',
+        description: 'Log in to continue this action'
+      })
+    }
+  }
   return (
     <div className='container-layout flex items-center justify-center w-full overflow-hidden '>
       <div className='px-section flex flex-col h-[87vh] w-full'>
@@ -68,7 +82,7 @@ export default function CartPage () {
           <p className='text-2xl tracking-[1.05]'>Total: ${TotalCartPrice.toFixed(2)}</p>
           </div>
           <div className= 'flex items-center justify-center'>
-            <Button size='lg' className='text-purple-500 cursor-pointer w-[30%]' onClick={handleCheckout}>Checkout</Button>
+            <Button size='lg' className='text-purple-500 cursor-pointer w-[30%]' onClick={handleClick}>Checkout</Button>
           </div>
         </div>
       </div>
