@@ -8,6 +8,7 @@ import connectDB from './config/mongo.js';
 import productRouter from './routes/api/product.js';
 import userRouter from './routes/api/User.js';
 import cookieParser from 'cookie-parser';
+import orderRouter from './routes/api/Order.js';
 
 
 connectDB()
@@ -25,6 +26,7 @@ app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({ extended: false}))
 
+app.use('/createOrder', orderRouter)
 app.use('/products', productRouter)
 app.use('/auth', userRouter)
 
