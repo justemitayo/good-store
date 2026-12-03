@@ -1,4 +1,4 @@
-import { validateCart } from "../utils/validateCart"
+import { validateCart } from "../utils/validateCart.js"
 import Order from "../model/order.js";
 
 

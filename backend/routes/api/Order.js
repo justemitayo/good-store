@@ -1,6 +1,6 @@
 import express from 'express';
-import verifyJWT from '../../middleware/verifyJWT';
-import { CreateOrder } from '../../controller/orderController';
+import { CreateOrder } from '../../controller/orderController.js';
+import verifyJWT from '../../middleware/verifyJWT.js';
 
 const orderRouter = express.Router();
 
