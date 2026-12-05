@@ -241,7 +241,7 @@ export const handeLogin = async(req, res) => {
     try{
       const AccessToken = jwt.sign(
         {
-          userInfo: {email: findUser.email}
+          userInfo: {email: findUser.email,  username: findUser.username }
         },
         process.env.ACCESS_TOKEN_SECRET,
         {expiresIn: "20s"}
@@ -256,7 +256,12 @@ export const handeLogin = async(req, res) => {
       await findUser.save()
 
       res.cookie('jwtUser', RefreshToken, {httpOnly: true, maxAge: 5*24*60*60*1000}) // in production environment we add secure: true, it serves only on https; sameSite:'None', secure:true,
-      res.json({success: true, data:AccessToken})
+      res.json({success: true, data:{accessToken:AccessToken,
+        userInfo: {
+          email: findUser.email,
+          username: findUser.username
+        }
+      }})
     } catch(err) {
       res.status(500).json({success: false, message: err.message})
     }

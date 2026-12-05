@@ -59,10 +59,10 @@ export default function NewUser() {
     }
   }, [])
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="conatiner-layout flex min-h-screen items-center justify-center p-4 ">
     <form
       onSubmit={handleNewUser}
-      className="w-full max-w-[400px] space-y-10 rounded-2xl border border-b border-purple-500 bg-transparent px-6 py-10 shadow-sm"
+      className=" px-section w-full max-w-[400px] space-y-10 rounded-2xl border border-b border-purple-500 bg-transparent px-6 py-10 shadow-sm"
     >
       <div className="space-y-2 text-center sm:text-left">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">

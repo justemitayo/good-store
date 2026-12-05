@@ -7,6 +7,7 @@ export interface Auth {
   accessToken?: string,
   userInfo?: {
     email?: string
+    username?: string
   }
 }
 
