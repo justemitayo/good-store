@@ -26,7 +26,7 @@ app.use(cookieParser())
 app.use(express.json())
 app.use(express.urlencoded({ extended: false}))
 
-app.use('/createOrder', orderRouter)
+app.use('/orders', orderRouter)
 app.use('/products', productRouter)
 app.use('/auth', userRouter)
 

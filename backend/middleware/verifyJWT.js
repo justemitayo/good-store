@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken'
 
  const verifyJWT = (req, res, next) => {
   const authRequest = req.headers.authorization || req.headers.Authorization
-  if(!authRequest || !authRequest.startsWith('bearer ') ) {
+  if(!authRequest || !authRequest.toLowerCase().startsWith('bearer ') ) {
     return res.sendStatus(401)
   }
   const token = authRequest.split(' ')[1]

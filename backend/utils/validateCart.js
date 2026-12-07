@@ -35,5 +35,5 @@ export const validateCart = async(cartItem) => {
 
    
   }
-  return validateItem;
+  return validateItems;
 }

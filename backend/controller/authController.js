@@ -244,7 +244,7 @@ export const handeLogin = async(req, res) => {
           userInfo: {email: findUser.email,  username: findUser.username }
         },
         process.env.ACCESS_TOKEN_SECRET,
-        {expiresIn: "20s"}
+        {expiresIn: "15m"}
       )
 
       const RefreshToken = jwt.sign(
