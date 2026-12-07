@@ -40,9 +40,35 @@ export const CreateOrder = async(req, res) => {
       },
     });
   } catch (err){
-    return res.status(400).json({
+    return res.status(500).json({
       message: err.message,
       success: false
+    })
+  }
+}
+
+export const getOrder = async(req, res) => {
+  try {
+    const findOrder = await Order.find({ customerEmail: req.email}).sort({createdAt: -1}).exec();
+
+    if(findOrder.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'This order does not exist',
+        data: []
+      })
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Orders successful',
+      data: findOrder
+
+    })
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: err.message
     })
   }
 }
