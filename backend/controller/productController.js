@@ -1,4 +1,5 @@
-import Product from '../model/product.js'
+import Product from '../model/product.js';
+import mongoose from 'mongoose';
 
 export const getAllProduct = async (req, res) => {
   try{
@@ -66,6 +67,12 @@ export const updateProduct = async(req, res) => {
   if(!req.params.id){
     return res.status(400).json({success: false, message : "Product ID is required"})
   }
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid product ID'
+    });
+  }
   let product = await Product.findOne({_id: req.params.id}).exec()
   if(!product) {
     return res.status(404).json({success: false, message: `There is no content present in user ${req.params.id}`})
@@ -107,6 +114,12 @@ export const deleteProduct = async (req, res) => {
   if(!req.params.id){
     return res.status(400).json({success: false, message: "product ID is required"})
   }
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid product ID'
+    });
+  }
   const product = await Product.findOne({_id: req.params.id}).exec()
   if(!product) {
     return res.status(404).json({ success: false, message: `no product found for ${req.params.id}`})
@@ -123,6 +136,14 @@ export const getProduct = async(req, res) => {
   if(!req.params.id){
     return res.status(400).json({success: false, message: "Product ID is required" })
   }
+
+      if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid product ID'
+        });
+      }
+  
   const product = await Product.findOne({_id: req.params.id}).exec()
 
   if(!product) {

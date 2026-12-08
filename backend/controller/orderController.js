@@ -1,5 +1,7 @@
 import { validateCart } from "../utils/validateCart.js"
 import Order from "../model/order.js";
+import mongoose from 'mongoose';
+
 
 
 export const CreateOrder = async(req, res) => {
@@ -28,7 +30,7 @@ export const CreateOrder = async(req, res) => {
       orderStatus: "pending",
     });
 
-    return res.status(201).json({
+    res.status(201).json({
       message: "Order created successfully",
       success: true,
       data: {
@@ -59,12 +61,52 @@ export const getOrder = async(req, res) => {
       })
     }
 
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
       message: 'Orders successful',
       data: findOrder
 
     })
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: err.message
+    })
+  }
+}
+
+export const singleOrder = async(req, res) => {
+  try{
+    if(!req.params.id){
+      return res.status(400).json({
+        success: false, 
+        message: 'order id is required'
+      });
+    };
+
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid order ID'
+      });
+    }
+
+    const findOrder = await Order.findOne({_id:req.params.id, customerEmail: req.email}).exec();
+
+    if(!findOrder) {
+      return res.status(404).json({
+        success: false,
+        message: `Order ID ${req.params.id} not found `
+      })
+    };
+
+    res.status(200).json({
+      success: true,
+      message: 'Individual order successful',
+      data: findOrder
+
+    });
+
   } catch (err) {
     res.status(500).json({
       success: false,
