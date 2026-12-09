@@ -20,6 +20,8 @@ import { Input } from '@/components/primitives/input';
 import { Button } from '@/components/ui/button';
 import { validateEmail } from '@/lib/utils';
 import { alerProp, Alert } from '@/components/ui/alert';
+import { useGetOrder } from '../hook/order/query';
+import OrderCard from '../content/orderCard';
 
 export default function AccountPage() {
   const {auth} = useAuthStore();
@@ -34,6 +36,7 @@ export default function AccountPage() {
   const {clearAuth} = useAuthStore();
   const queryclient = useQueryClient();
   const resetPasswordOTP = useResetPasswordOTP();
+  const {data, isLoading, isError} = useGetOrder();
 
   const resetAll = () => {
     clearAuth();
@@ -48,6 +51,7 @@ export default function AccountPage() {
       },
     })
   };
+
 
 
     const handleReset = (e: React.FormEvent<HTMLFormElement>) => {
@@ -94,7 +98,7 @@ export default function AccountPage() {
               <User size={21} />
               <h1 className='text-xl font-bold'>Account Details</h1>
             </div>
-            <ChevronDown size={21} className={`transition-transform duration-200 ${openDetail ? 'rotate-180': '' }`} onClick={() => setOpenDetail((prev) => !prev)}/>
+            <ChevronDown size={21} className={`transition-transform duration-200 cursor-pointer ${openDetail ? 'rotate-180': '' }`} onClick={() => setOpenDetail((prev) => !prev)}/>
           </div>
           {openDetail && (
             <div className='p-6 px-section gap-5 flex flex-col'>
@@ -110,14 +114,23 @@ export default function AccountPage() {
           )}
          </div>
 
-         <div className='px-section'>
+         <div className='px-section py-2'>
           <div className='flex gap-10 items-center'>
             <div className='flex gap-5 items-center'>
               <Package size={21} />
               <h1 className='text-xl font-bold'>My order</h1>
             </div>
-            <ChevronDown size={21} className={`transition-transform duration-200 ${openOrder ? 'rotate-180': '' }`} onClick={() => setOpenOrder((prev) => !prev)}/>
+            <ChevronDown size={21} className={`transition-transform duration-200 cursor-pointer ${openOrder ? 'rotate-180': '' }`} onClick={() => setOpenOrder((prev) => !prev)}/>
           </div>
+          {openOrder && (
+ 
+              data?.data?.map((order) => (
+              <div className='flex flex-col gap-2 py-2' key={order._id} >
+                 <OrderCard  order={order} isError={isError} isLoading={isLoading}/>
+              </div>
+            ))
+          )}
+
          </div>
 
          <div className='px-section'>
@@ -126,7 +139,7 @@ export default function AccountPage() {
               <LockKeyhole size={21} />
               <h1 className='text-xl font-bold'>Change Password</h1>
             </div>
-            <ChevronDown size={21} className={`transition-transform duration-200 ${openSecurity ? 'rotate-180': '' }`} onClick={() => setOpenSecurity((prev) => !prev)}/>
+            <ChevronDown size={21} className={`transition-transform duration-200 cursor-pointer ${openSecurity ? 'rotate-180': '' }`} onClick={() => setOpenSecurity((prev) => !prev)}/>
           </div>
 
           {openSecurity && (

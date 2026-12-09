@@ -1,16 +1,24 @@
 import api from "@/lib/axios";
 import { cartRequest, cartResponse } from "../types/cart";
-import { useAuthStore } from "../store/auth.store";
+import { ordersResponse, singleOrderResponse } from "../types/order";
 
 export const createOrder = async(payload: cartRequest): Promise<cartResponse> => {
+  const res = await api.post('/orders/createOrder', payload, {
+    requiresAuth: true
+  });
+  return res.data
+};
 
-const token = useAuthStore.getState().auth?.accessToken
+export const getOrder = async():Promise<ordersResponse> => {
+  const res = await api.get('/orders/order', {
+    requiresAuth: true
+  });
+  return res.data;
+}
 
-
-  const res = await api.post('/createOrder', payload, {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
+export const getSingleOrder = async(id: string): Promise<singleOrderResponse> => {
+  const res =  await api.get(`/orders/order/${id}`, {
+    requiresAuth: true
   });
   return res.data
 }

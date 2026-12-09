@@ -279,12 +279,12 @@ export const handleRefresh = async(req, res) => {
   }
 
   const RefreshToken = cookies?.jwtUser
-
-  const findUser = await User.findOne({RefreshToken: RefreshToken}).exec()
-  if(!findUser) {
-    return res.sendStatus(403)
-  }
   try{
+    const findUser = await User.findOne({RefreshToken: RefreshToken}).exec()
+    if(!findUser) {
+      return res.sendStatus(403)
+    }
+
     jwt.verify(
       RefreshToken,
       process.env.REFRESH_TOKEN_SECRET,
@@ -299,7 +299,13 @@ export const handleRefresh = async(req, res) => {
           process.env.ACCESS_TOKEN_SECRET,
           {expiresIn: "1d"}
         )
-        res.json({AccessToken})
+        return res.status(200).json({
+          success: true,
+          message: 'Access token refreshed successfully',
+          data: {
+            accessToken: AccessToken
+          }
+        });
       }
     )
   }catch(err) {
