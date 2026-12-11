@@ -5,6 +5,7 @@ import { AddCartItem, CartItem } from '../types/cart';
 
 interface State {
   cart: CartItem[];
+  hasHydrated: boolean;
 };
 
 interface Action {
@@ -13,6 +14,7 @@ interface Action {
   clearCart: () => void;
   increaseQty: (cartId: string) => void;
   decreaseQty: (cartId: string) => void;
+setHasHydrated: (value: boolean) => void;
 }
 
 
@@ -22,6 +24,7 @@ export const useCartStore = create<State & Action,
   persist(
     set => ({
       cart: [],
+      hasHydrated: false,
       addToCart: (item) => {
         set((state) => {
           const existingItems = state.cart.find((user) => user._id === item._id);
@@ -108,11 +111,16 @@ export const useCartStore = create<State & Action,
         set(() => ({
           cart: []
         }))
-      }
+      },
+      setHasHydrated: (value) => set({ hasHydrated: value }),
     }),
     {
       name: 'cart-storage',
-      storage: createJSONStorage(() => localStorage)
+      storage: createJSONStorage(() => localStorage),
+
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      }
     }
   )
 )

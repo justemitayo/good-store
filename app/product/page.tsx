@@ -4,6 +4,7 @@ import { useGetProducts } from '../hook/product/query'
 import ProductCard from '../content/productCard'
 import Minibar from '../content/minibar'
 import SearchModal from '../content/SearchModal'
+import ProductCardSkeleton from '@/components/ui/productCardSkeleton'
 
 export default function ProductPage() {
   const [search, setSearch] = React.useState('')
@@ -19,16 +20,13 @@ export default function ProductPage() {
     return () => clearTimeout(timer)
   }, [search])
 
-  const {data, isLoading, isError, hasNextPage, fetchNextPage } = useGetProducts({
+  const {data, isLoading, isError, hasNextPage, isFetchingNextPage, fetchNextPage } = useGetProducts({
     limit: 6,
     search: debouncedSearch
   })
-  
-  if(isLoading) {
-    return <p>loading...</p>
-  }
+
   if(isError) {
-    return <p>Error loading product card...</p>
+    return <p className='flex items-center justify-center'>Error loading product card...</p>
   }
 
   const products = data?.pages.flatMap((data) => data.data ) ?? []
@@ -43,18 +41,25 @@ export default function ProductPage() {
       </div>
 
       <div className=' grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-[2rem] w-full'>
-        {filteredProducts?.map((product) => {
-          return(
-            <ProductCard key={product._id} product={product}/> 
-          )
-        })}
+        {
+          isLoading ? (
+            Array.from({length: 6}).map((_, index) => {
+              return <ProductCardSkeleton key={index}/>
+            })
+          ) : (
+          filteredProducts?.map((product) => 
+            (
+              <ProductCard key={product._id} product={product}/> 
+            )
+            ))
+        }
       </div>
       {hasNextPage && (
-        <div   className='flex items-center justify-center mt-2'>
+        <div className='flex items-center justify-center mt-2'>
         <button onClick={() => fetchNextPage()}
           className='cursor-pointer'
         >
-          load more
+          {isFetchingNextPage ? 'Loading...' : 'Load more'}
         </button>
         </div>
       )}

@@ -208,11 +208,22 @@ export default function CreateProductForm() {
 
         </div>
       </div>
-      <div className='mt-3 mb-5 flex items-center justify-center'>
-        <button type='submit'
-        className ='w-[13rem] h-[3rem] text-lg flex items-center justify-center bg-purple-500 p-1 rounded-lg cursor-pointer hover:bg-violet-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500 active:bg-violet-700'
-        >Create Product</button>
-      </div>
+      <div className="mt-3 mb-5 flex items-center justify-center">
+      <button
+        type="submit"
+        disabled={postProduct.isPending}
+        className="w-[13rem] h-[3rem] text-lg flex items-center justify-center gap-2 bg-purple-500 p-1 rounded-lg cursor-pointer hover:bg-violet-600 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {postProduct.isPending ? (
+          <>
+            <span className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+            Creating Product...
+          </>
+        ) : (
+          "Create Product"
+        )}
+      </button>
+    </div>
     </form>
   
   )

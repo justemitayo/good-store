@@ -8,13 +8,14 @@ import { Button } from '@/components/ui/button'
 import { useCreateOrder } from '../hook/order/mutate'
 import { alerProp, Alert } from '@/components/ui/alert'
 import { useAuthStore } from '../store/auth.store'
+import { CartCardSkeleton } from '@/components/ui/cartCardSkeleton'
 
 export default function CartPage () {
   const router = useRouter();
 
   const {auth} =  useAuthStore()
 
-  const {cart, clearCart} = useCartStore();
+  const {cart, clearCart, hasHydrated} = useCartStore();
     const [alert, setAlert] = useState<alerProp | null>(null);
 
   const createOrder = useCreateOrder()
@@ -72,7 +73,15 @@ export default function CartPage () {
       </div>
         <div className='flex-[70] min-h-0 flex justify-center p-4 overflow-y-auto'>
           <div className='w-full max-w-[816px] flex flex-row flex-wrap content-start items-start justify-start gap-4'>
+          {!hasHydrated ? (
+            <>
+              {Array.from({ length: 2 }).map((_, index) => (
+                <CartCardSkeleton key={index} />
+              ))}
+            </>
+          ) : (
             <CartCard />
+          )}
           </div>
         </div>
         <div className='flex-[20] pl-18 pt-4 flex flex-col justify-between border-t border-t-purple-500'>
@@ -82,7 +91,14 @@ export default function CartPage () {
           <p className='text-2xl tracking-[1.05]'>Total: ${TotalCartPrice.toFixed(2)}</p>
           </div>
           <div className= 'flex items-center justify-center'>
-            <Button size='lg' className='text-purple-500 cursor-pointer w-[30%]' onClick={handleClick}>Checkout</Button>
+          <Button
+            size="lg"
+            disabled={cart.length === 0 || createOrder.isPending}
+            className="text-purple-500 cursor-pointer w-[30%] disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={handleClick}
+          >
+            {createOrder.isPending ? 'Checking out...' : 'Checkout'}
+          </Button>
           </div>
         </div>
       </div>

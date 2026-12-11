@@ -35,7 +35,7 @@ export default function ProductCard({product}: prop) {
 }
 
   return (
-    <div className='bg-purple-50/80 dark:bg-purple-950/50 border border-purple-500/50 dark:border-purple-800/30 rounded-xl md:max-w-[21rem] max-w-[15rem] min-h-[20rem] md:min-h-[27rem] w-full rounded-lg transition-transform ease-in-out duration-300 hover:scale-105 '
+    <div className='bg-purple-50/80 dark:bg-purple-950/50 border border-purple-500/50 dark:border-purple-800/30 rounded-xl md:max-w-[21rem] max-w-[15rem] min-h-[20rem] md:min-h-[27rem] w-full transition-transform ease-in-out duration-300 hover:scale-105 '
      onClick={() => router.push(`product/${product._id}`)}>
       <div className='relative'>
       <img alt={product.name} src={product.image.url} className='w-full object-cover h-[10rem] md:h-[14rem] rounded-t-lg'/>

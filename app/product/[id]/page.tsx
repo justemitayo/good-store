@@ -18,6 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { useCartStore } from '@/app/store/cart.store'
+import ProductDetailsSkeleton from '@/components/ui/ProductDetailSkeleton'
 
 
 export default function ProductId() {
@@ -80,19 +81,14 @@ export default function ProductId() {
     })
   }
 
-  if(isLoading) {
-    return(
-      <>
-      <CircleChevronLeft  size={30} className='cursor-pointer' onClick={() => router.back()}/>
-       <p className='cursor-wait'>loading...</p>
-       </>
-    )
+  if (isLoading) {
+    return <ProductDetailsSkeleton onBack={() => router.back()} />;
   }
   if(isError) {
     return (
       <>
       <CircleChevronLeft  size={30} className='cursor-pointer' onClick={() => router.back()}/>
-      <p>Error loading product card...</p>
+      <p className='flex items-center justify-center'>Error loading product card...</p>
       </>
     )
   }

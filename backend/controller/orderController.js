@@ -17,7 +17,7 @@ export const CreateOrder = async(req, res) => {
       return total + item.price * item.quantity}, 0
     );
 
-    const VAT = Math.round(subTotal * 0.07 * 100)/100
+    const VAT = Math.round(subTotal * 0.007 * 100)/100
 
     const total = subTotal + VAT;
 
